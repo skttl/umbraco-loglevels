@@ -1,6 +1,6 @@
 # Umbraco.Community.LogLevels
 
-Change Serilog log levels and namespace overrides at runtime from **Settings > Log Viewer > Log levels**. The package targets Umbraco 19 RC, with package version **19.0.0-beta02**.
+Change Serilog log levels and namespace overrides at runtime from **Settings > Log Viewer > Log levels**. The package targets Umbraco 19, with package version **19.0.0**.
 
 For setup and runtime behavior see the [NuGet guide](docs/nuget-readme.md). The package configures itself through an `IComposer`, with no changes to standard `Program.cs`. The [Marketplace guide](umbraco-marketplace-readme.md) introduces the package to site administrators.
 
@@ -18,7 +18,7 @@ English, German, French, Dutch, Danish, Swedish, Italian and Spanish are include
 - `src/Umbraco.Community.LogLevels/Client/`: TypeScript/Lit source, generated API client and frontend build.
 - `src/Umbraco.Community.LogLevels/wwwroot/`: built assets exposed at `/App_Plugins/LogLevels/` by the Razor class library.
 - `tests/`: backend and logging integration tests.
-- `tests/Umbraco.Community.LogLevels.TestSite/`: Umbraco 19 RC site with the Clean starter kit and a project reference to LogLevels.
+- `tests/Umbraco.Community.LogLevels.TestSite/`: Umbraco 19 site with the Clean starter kit and a project reference to LogLevels.
 - `docs/nuget-readme.md`: readme packed into NuGet.
 - `umbraco-marketplace.json` and `umbraco-marketplace-readme.md`: Marketplace metadata and user guide.
 - `.github/workflows/`: build/test and trusted-publishing workflows following Unlog's layout.
@@ -39,7 +39,7 @@ dotnet test Umbraco.Community.LogLevels.slnx --configuration Release
 dotnet pack src/Umbraco.Community.LogLevels/Umbraco.Community.LogLevels.csproj --configuration Release --output artifacts
 ```
 
-Build the frontend before packing. Generated frontend assets are committed with source so a normal .NET build does not need Node. The client targets `@umbraco-cms/backoffice` exactly `19.0.0-rc1`; the server requires Umbraco packages in `[19.0.0-rc1,20.0.0)`.
+Build the frontend before packing. Generated frontend assets are committed with source so a normal .NET build does not need Node. The client targets `@umbraco-cms/backoffice` exactly `19.0.0`; the server requires Umbraco packages in `[19.0.0,20.0.0)`.
 
 `Client/openapi.json` is the API contract for the generated TypeScript SDK. Run `npm run generate-client` after changing the contract, then build. Keep the JSON models synchronized with the C# controller types.
 
@@ -57,7 +57,7 @@ The SQLite database, media, logs and generated Clean views/assets are ignored. T
 
 ## Releases
 
-`main` targets Umbraco 19 RC. The Umbraco 18 version is maintained on `v18/main`, and Umbraco 17 on `v17/main`. Package versions must follow the corresponding Umbraco major; the v19 RC dependency floor is `19.0.0-rc1`, and v20 is excluded.
+`main` targets Umbraco 19. The Umbraco 18 version is maintained on `v18/main`, and Umbraco 17 on `v17/main`. Package versions must follow the corresponding Umbraco major; the v19 dependency floor is `19.0.0`, and v20 is excluded.
 
 The publish workflow on `main` accepts `v19.x.y` tags; the workflow on `v18/main` accepts `v18.x.y` tags, and `v17/main` accepts `v17.x.y` tags. Each workflow builds both parts, tests, validates the NuGet identity/dependency range/assets and publishes through NuGet trusted publishing. Before publishing, create a `release` environment and its `NUGET_USER` secret, then configure a matching nuget.org trusted-publishing policy for `publish.yml`. Nothing in the local build creates the repository or publishes the package.
 

@@ -52,7 +52,7 @@ jobs:
               assert metadata.findtext('{*}id') == 'Umbraco.Community.LogLevels'
               assert metadata.findtext('{*}version') == version
               deps = [d for d in metadata.findall('.//{*}dependency') if d.get('id', '').startswith('Umbraco.Cms.')]
-              assert deps and all(d.get('version', '').replace(' ', '') == '[19.0.0-rc1,20.0.0)' for d in deps)
+              assert deps and all(d.get('version', '').replace(' ', '') == '[19.0.0,20.0.0)' for d in deps)
               assert {'README.md', 'icon.png', 'THIRD-PARTY-NOTICES.md'} <= set(names)
               assert any(name.endswith('umbraco-package.json') for name in names)
               assert any(name.endswith('.js') and 'staticwebassets/' in name for name in names)

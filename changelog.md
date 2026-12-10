@@ -1,5 +1,9 @@
 # Changelog
 
+## 19.0.0 (2026-12-10)
+
+- Targets Umbraco 19.0.0 and .NET 11.
+
 ## 19.0.0-beta02 (2026-11-26)
 
 ### Fixed

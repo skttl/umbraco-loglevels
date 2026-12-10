@@ -10,8 +10,8 @@
     <RazorCompileOnPublish>false</RazorCompileOnPublish>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Umbraco.Cms" Version="19.0.0-rc1" />
-    <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="19.0.0-rc1" />
+    <PackageReference Include="Umbraco.Cms" Version="19.0.0" />
+    <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="19.0.0" />
     <PackageReference Include="Clean" Version="19.0.0-beta01" />
     <ProjectReference Include="../../src/Umbraco.Community.LogLevels/Umbraco.Community.LogLevels.csproj" />
   </ItemGroup>
